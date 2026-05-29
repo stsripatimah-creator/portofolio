@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siti Sripatimah — Web Administrator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.30.0/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f7f5f0;
+  --surface:#ffffff;
+  --card:#ffffff;
+  --accent1:#1a3a5c;
+  --accent2:#2e6da4;
+  --accent3:#e8a020;
+  --text:#1a1a2e;
+  --muted:#6b7280;
+  --border:#e2ddd5;
+  --tag-bg:#eef3f8;
+  --tag-text:#2e6da4;
+}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh}
+
+/* TOP BAR */
+.topbar{background:var(--accent1);padding:10px 40px;display:flex;align-items:center;gap:12px}
+.topbar-dot{width:8px;height:8px;border-radius:50%;background:var(--accent3)}
+.topbar-text{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.6);font-family:'Plus Jakarta Sans',sans-serif}
+.topbar-role{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent3);font-weight:600;margin-left:auto}
+
+/* HERO */
+.hero{padding:56px 40px 44px;background:var(--surface);border-bottom:2px solid var(--accent1);display:flex;gap:40px;align-items:flex-start;position:relative;overflow:hidden}
+.hero::after{content:'WEB\AADMIN';white-space:pre;position:absolute;right:-20px;top:20px;font-family:'Playfair Display',serif;font-size:100px;font-weight:900;color:var(--accent1);opacity:0.04;line-height:0.9;pointer-events:none}
+.hero-left{flex:1;min-width:0}
+.hero-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.hero-tag::before{content:'';display:inline-block;width:24px;height:2px;background:var(--accent3)}
+.hero-name{font-family:'Playfair Display',serif;font-size:54px;font-weight:900;line-height:1;color:var(--accent1);margin-bottom:6px}
+.hero-name .last{color:var(--accent3)}
+.hero-subtitle{font-size:15px;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:20px;font-weight:300}
+.hero-subtitle strong{color:var(--accent1);font-weight:600}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.badge{padding:6px 14px;border-radius:6px;font-size:12px;font-weight:500;background:var(--tag-bg);color:var(--tag-text);border:1.5px solid #c9ddf0}
+.badge.primary{background:var(--accent1);color:#fff;border-color:var(--accent1)}
+.badge.gold{background:#fdf3e3;color:#b07010;border-color:#f0d090}
+.hero-contact{display:flex;flex-wrap:wrap;gap:14px;padding-top:20px;border-top:1.5px solid var(--border)}
+.contact-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s;font-weight:400}
+.contact-item:hover{color:var(--accent1)}
+
+/* HIGHLIGHT BOX */
+.highlight-box{background:var(--accent1);color:#fff;border-radius:14px;padding:24px;min-width:260px;max-width:280px;flex-shrink:0}
+.highlight-box h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:16px;color:#fff;opacity:0.9}
+.highlight-list{display:flex;flex-direction:column;gap:12px}
+.hl-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;color:rgba(255,255,255,0.8)}
+.hl-icon{color:var(--accent3);font-size:16px;margin-top:1px;flex-shrink:0}
+.hl-item strong{display:block;color:#fff;font-weight:600;font-size:12px;margin-bottom:2px}
+
+/* NAV */
+.nav{display:flex;gap:4px;padding:16px 40px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;position:sticky;top:0;z-index:50;box-shadow:0 1px 8px rgba(0,0,0,0.04)}
+.nav-btn{padding:8px 18px;border-radius:6px;border:1.5px solid transparent;background:none;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .2s;font-weight:500}
+.nav-btn.active{background:var(--accent1);color:#fff;border-color:var(--accent1)}
+.nav-btn:hover:not(.active){border-color:var(--border);color:var(--text);background:var(--bg)}
+
+/* CONTENT */
+.content{padding:36px 40px;max-width:1100px;margin:0 auto}
+.section{display:none}.section.active{display:block}
+.section-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--accent1);margin-bottom:6px}
+.section-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+
+/* ADMIN HIGHLIGHT SECTION */
+.admin-highlight{background:linear-gradient(135deg,#1a3a5c 0%,#2e6da4 100%);border-radius:16px;padding:28px;margin-bottom:28px;color:#fff}
+.admin-highlight h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:8px}
+.admin-highlight p{font-size:14px;opacity:0.85;line-height:1.65;margin-bottom:18px}
+.admin-pills{display:flex;flex-wrap:wrap;gap:8px}
+.admin-pill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:5px 14px;border-radius:20px;font-size:12px;color:#fff;font-weight:500}
+.admin-pill.gold{background:var(--accent3);border-color:var(--accent3);color:#fff}
+
+/* PROJECT GRID */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.proj-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:20px;transition:all .22s;cursor:pointer;position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-line,var(--accent2));transform:scaleX(0);transition:transform .2s;transform-origin:left}
+.proj-card:hover{border-color:var(--accent2);box-shadow:0 6px 24px rgba(46,109,164,0.12);transform:translateY(-2px)}
+.proj-card:hover::before{transform:scaleX(1)}
+.proj-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.proj-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.proj-type-badge{font-size:10px;padding:4px 10px;border-radius:6px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+.proj-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--accent1);margin-bottom:5px}
+.proj-full{font-size:12px;color:var(--accent2);margin-bottom:8px;font-weight:500}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:11px;padding:3px 9px;border-radius:5px;background:var(--tag-bg);color:var(--tag-text);border:1px solid #c9ddf0;font-weight:500}
+.proj-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
+.proj-role{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.proj-link{font-size:12px;color:var(--accent2);display:flex;align-items:center;gap:4px;transition:gap .15s;font-weight:600}
+.proj-link:hover{gap:7px}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.skill-card{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:18px}
+.skill-cat{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:10px;font-weight:600}
+.skill-list{display:flex;flex-direction:column;gap:7px}
+.skill-item{font-size:13px;color:var(--text);display:flex;align-items:center;gap:9px;font-weight:400}
+.skill-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* EDU */
+.edu-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:24px;max-width:500px}
+.edu-school{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--accent1);margin-bottom:5px}
+.edu-prodi{font-size:14px;color:var(--text);margin-bottom:5px;font-weight:500}
+.edu-campus{font-size:13px;color:var(--muted)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(26,58,92,0.55);z-index:100;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;padding:30px}
+.modal-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.modal-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--accent1);line-height:1.3;padding-right:16px}
+.modal-close{background:var(--bg);border:1.5px solid var(--border);color:var(--muted);width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;transition:all .2s;flex-shrink:0}
+.modal-close:hover{color:var(--text);border-color:#888}
+.modal-section{margin-bottom:18px}
+.modal-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;font-weight:600}
+.modal-text{font-size:14px;color:var(--muted);line-height:1.75}
+.modal-tags{display:flex;flex-wrap:wrap;gap:6px}
+.modal-tag{font-size:12px;padding:5px 12px;border-radius:7px;background:var(--tag-bg);color:var(--tag-text);border:1px solid #c9ddf0;font-weight:500}
+.modal-link{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:8px;background:var(--accent1);color:#fff;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .2s;margin-top:4px}
+.modal-link:hover{opacity:.85}
+.modal-link.disabled{background:var(--bg);color:var(--muted);border:1.5px solid var(--border);cursor:default}
+.modal-link.disabled:hover{opacity:1}
+
+@media(max-width:768px){
+  .hero{flex-direction:column;padding:36px 24px 32px}
+  .highlight-box{max-width:100%;min-width:0}
+  .hero::after{display:none}
+  .hero-name{font-size:36px}
+  .content{padding:28px 24px}
+  .nav{padding:12px 24px}
+  .topbar{padding:10px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-dot"></div>
+  <div class="topbar-text">Portfolio · 2025</div>
+  <div class="topbar-role">Web Administrator</div>
+</div>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Siti Sripatimah</div>
+    <div class="hero-name">Web<br><span class="last">Administrator</span></div>
+    <div class="hero-subtitle">
+      Mahasiswa <strong>Pendidikan Sistem dan Teknologi Informasi</strong> — berpengalaman membangun dan mengelola sistem informasi berbasis web untuk instansi pemerintah, dengan fokus pada <strong>administrasi sistem, pengelolaan data, dan keandalan platform</strong>.
+    </div>
+    <div class="hero-badges">
+      <span class="badge primary">Web Administrator</span>
+      <span class="badge gold">Sistem Informasi</span>
+      <span class="badge">Full Stack Development</span>
+      <span class="badge">Database Management</span>
+      <span class="badge">PHP · MySQL · JS</span>
+    </div>
+    <div class="hero-contact">
+      <a href="mailto:sitisrifatimah01@gmail.com" class="contact-item"><i class="ti ti-mail"></i>sitisrifatimah01@gmail.com</a>
+      <a href="tel:+6283820749764" class="contact-item"><i class="ti ti-phone"></i>+62 838-2074-9764</a>
+      <a href="https://www.linkedin.com/in/siti-sripatimah-4762692b5" class="contact-item" target="_blank"><i class="ti ti-brand-linkedin"></i>LinkedIn</a>
+      <span class="contact-item"><i class="ti ti-map-pin"></i>UPI Purwakarta</span>
+    </div>
+  </div>
+  <div class="highlight-box">
+    <h3>Keunggulan Utama</h3>
+    <div class="highlight-list">
+      <div class="hl-item">
+        <i class="ti ti-server hl-icon"></i>
+        <div><strong>Administrasi Sistem Web</strong>Mengelola platform untuk 400–465 satuan pendidikan lintas 17 kecamatan</div>
+      </div>
+      <div class="hl-item">
+        <i class="ti ti-database hl-icon"></i>
+        <div><strong>Manajemen Database</strong>PHP + MySQL: validasi data, kontrol kualitas, dan ekspor rekap</div>
+      </div>
+      <div class="hl-item">
+        <i class="ti ti-users hl-icon"></i>
+        <div><strong>Multi-Role User Mgmt</strong>Autentikasi & manajemen hak akses pengguna berlapis</div>
+      </div>
+      <div class="hl-item">
+        <i class="ti ti-chart-bar hl-icon"></i>
+        <div><strong>Dashboard & Pelaporan</strong>Monitoring real-time, filter data, dan ekspor Excel</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showTab('projects',this)">Semua Proyek</button>
+  <button class="nav-btn" onclick="showTab('magang',this)">Proyek Magang</button>
+  <button class="nav-btn" onclick="showTab('kuliah',this)">Proyek Kuliah</button>
+  <button class="nav-btn" onclick="showTab('skills',this)">Skills</button>
+  <button class="nav-btn" onclick="showTab('edu',this)">Pendidikan</button>
+</nav>
+
+<div class="content">
+
+<div id="sec-projects" class="section active">
+  <div class="section-title">Semua Proyek</div>
+  <div class="section-sub">Portofolio lengkap proyek magang & akademik</div>
+  <div class="admin-highlight">
+    <h3>🖥️ Pengalaman Web Administrator — Dinas Pendidikan</h3>
+    <p>Selama magang di Dinas Pendidikan Kab. Bandung Barat & Purwakarta, saya membangun dan mengelola tiga sistem informasi berbasis web skala dinas — mulai dari pengembangan fitur, administrasi database, manajemen pengguna multi-role, hingga pemeliharaan platform yang melayani ratusan satuan pendidikan.</p>
+    <div class="admin-pills">
+      <span class="admin-pill gold">Full Stack Development</span>
+      <span class="admin-pill">Administrasi Database</span>
+      <span class="admin-pill">Multi-Role Auth</span>
+      <span class="admin-pill">Dashboard & Monitoring</span>
+      <span class="admin-pill">Ekspor & Pelaporan Data</span>
+    </div>
+  </div>
+  <div class="projects-grid" id="all-grid"></div>
+</div>
+
+<div id="sec-magang" class="section">
+  <div class="section-title">Proyek Magang — Dinas Pendidikan</div>
+  <div class="section-sub">Sistem informasi berbasis web yang dikembangkan dan dikelola selama magang</div>
+  <div class="admin-highlight">
+    <h3>🖥️ Peran sebagai Web Administrator</h3>
+    <p>Ketiga proyek ini mencerminkan pengalaman langsung dalam administrasi dan pengelolaan sistem web skala instansi pemerintah — termasuk manajemen database, kontrol kualitas data, hak akses pengguna, dan pemeliharaan platform.</p>
+    <div class="admin-pills">
+      <span class="admin-pill gold">465 Sekolah</span>
+      <span class="admin-pill gold">400+ Satuan Pendidikan</span>
+      <span class="admin-pill">17 Kecamatan</span>
+      <span class="admin-pill">Multi-Role User Management</span>
+    </div>
+  </div>
+  <div class="projects-grid" id="magang-grid"></div>
+</div>
+
+<div id="sec-kuliah" class="section">
+  <div class="section-title">Proyek Kuliah</div>
+  <div class="section-sub">Proyek akademik yang memperkuat fondasi teknis pengembangan sistem</div>
+  <div class="projects-grid" id="kuliah-grid"></div>
+</div>
+
+<div id="sec-skills" class="section">
+  <div class="section-title">Tech Stack & Skills</div>
+  <div class="section-sub">Kemampuan teknis yang relevan untuk peran Web Administrator</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">Administrasi Sistem Web</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot" style="background:#1a3a5c"></span>Pengelolaan Platform Web</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#1a3a5c"></span>Multi-Role User Management</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#1a3a5c"></span>Kontrol Kualitas Data</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#1a3a5c"></span>Monitoring Dashboard</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Database Management</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot" style="background:#2e6da4"></span>MySQL</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#2e6da4"></span>XAMPP / phpMyAdmin</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#2e6da4"></span>Validasi & Sanitasi Data</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#2e6da4"></span>Ekspor Data (Excel)</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Backend Development</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot" style="background:#e8a020"></span>PHP</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#e8a020"></span>Python</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#e8a020"></span>REST API</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#e8a020"></span>Gemini AI Integration</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Frontend</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot" style="background:#4ecdc4"></span>HTML / CSS</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#4ecdc4"></span>JavaScript</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#4ecdc4"></span>Bootstrap</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Tools & Kolaborasi</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot" style="background:#a78bfa"></span>Git / GitHub</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#a78bfa"></span>VS Code</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#a78bfa"></span>Figma</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#a78bfa"></span>Google Maps API</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Soft Skills</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot" style="background:#4ade80"></span>Analisis Kebutuhan Sistem</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#4ade80"></span>Dokumentasi Teknis</div>
+        <div class="skill-item"><span class="skill-dot" style="background:#4ade80"></span>Problem Solving</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="sec-edu" class="section">
+  <div class="section-title">Latar Belakang Pendidikan</div>
+  <div class="section-sub">Pendidikan formal yang menjadi fondasi keahlian</div>
+  <div class="edu-card">
+    <div class="edu-school">Universitas Pendidikan Indonesia</div>
+    <div class="edu-prodi">Pendidikan Sistem dan Teknologi Informasi</div>
+    <div class="edu-campus">Kampus Purwakarta</div>
+  </div>
+</div>
+
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-top">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" onclick="closeModalDirect()"><i class="ti ti-x"></i></button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const projects = [
+  {
+    id:1,cat:'magang',
+    name:'PANDITA',
+    full:'Pendataan Aset Tanah Sekolah',
+    icon:'🏫',color:'#1a3a5c',iconBg:'rgba(26,58,92,0.1)',
+    desc:'Sistem pendataan aset tanah sekolah berbasis web untuk Dinas Pendidikan Kab. Bandung Barat — mengelola 465 sekolah lintas 17 kecamatan.',
+    long:'Mengembangkan dan mengelola sistem pendataan aset tanah sekolah berbasis web untuk Dinas Pendidikan Kab. Bandung Barat. Mencakup 465 sekolah lintas 17 kecamatan. Terdiri dari dua modul: Form Web untuk input data operator sekolah (autentikasi NSPN + no. HP, upload dokumen) dan Dashboard Admin untuk rekap, kontrol kualitas data (deteksi anomali, peta sebaran), dan ekspor Excel.',
+    tags:['PHP','MySQL','JavaScript','HTML/CSS','Dashboard Admin','Multi-Role Auth'],
+    role:'Full Stack Developer & Web Administrator',
+    type:'Magang',
+    typeColor:'#1a3a5c',typeBg:'#eef3f8'
+  },
+  {
+    id:2,cat:'magang',
+    name:'PANDAWA PURWA',
+    full:'Penanganan Anak Tidak Sekolah',
+    icon:'👦',color:'#2e6da4',iconBg:'rgba(46,109,164,0.1)',
+    desc:'Sistem penanganan ATS berbasis web untuk Dinas Pendidikan Kab. Purwakarta — multi-role user management & integrasi Gemini AI.',
+    long:'Mengembangkan dan mengelola sistem penanganan ATS berbasis web untuk Dinas Pendidikan Kab. Purwakarta, dengan fitur verifikasi lapangan, tindak lanjut, dan rekomendasi sekolah terdekat. Mengintegrasikan AI Analytics via Gemini API untuk analisis data agregat ATS, dilengkapi guardrail privasi data dan multi-role user management.',
+    tags:['PHP','MySQL','JavaScript','REST API','Gemini AI','Multi-Role Auth'],
+    role:'Full Stack Developer & Web Administrator',
+    type:'Magang',
+    typeColor:'#2e6da4',typeBg:'#eef3f8'
+  },
+  {
+    id:3,cat:'magang',
+    name:'RAPOR PENDIDIKAN',
+    full:'Platform Pengisian Rapor Pendidikan',
+    icon:'📊',color:'#b07010',iconBg:'rgba(232,160,32,0.12)',
+    desc:'Platform pengisian & rekap Rapor Pendidikan untuk Dinas Pendidikan Kab. Purwakarta — melayani 400+ satuan pendidikan lintas 17 kecamatan.',
+    long:'Membangun dan mengelola platform pengisian dan rekap Rapor Pendidikan untuk Dinas Pendidikan Kab. Purwakarta, melayani 400+ satuan pendidikan lintas 17 kecamatan. Fitur unggulan: auto-parse file Excel resmi Kemendikdasmen untuk ekstraksi 30+ indikator, validasi kesesuaian data, dashboard admin dengan filter per kecamatan/jenjang, dan ekspor rekap Excel.',
+    tags:['PHP','Python','MySQL','JavaScript','HTML/CSS','Excel Parsing','Dashboard'],
+    role:'Full Stack Developer & Web Administrator',
+    type:'Magang',
+    typeColor:'#b07010',typeBg:'#fdf3e3'
+  },
+  {
+    id:4,cat:'kuliah',
+    name:'SAKARA',
+    full:'Sistem Akademik Komprehensif Administrasi UPI',
+    icon:'🎓',color:'#7c3aed',iconBg:'rgba(124,58,237,0.1)',
+    desc:'Prototipe aplikasi akademik terpadu yang mengintegrasikan layanan SIAK dan SPOT dalam satu platform untuk mahasiswa UPI.',
+    long:'SAKARA adalah prototipe aplikasi akademik terpadu yang mengintegrasikan layanan SIAK dan SPOT dalam satu platform untuk mempermudah akses layanan akademik mahasiswa UPI. Usability testing via Maze mencapai 93.3% success rate.',
+    tags:['Figma','Maze','UI/UX','Desain Sistem'],
+    role:'Perancang antarmuka dan alur sistem',
+    type:'Proyek Tim',
+    typeColor:'#7c3aed',typeBg:'#f3f0ff'
+  },
+  {
+    id:5,cat:'kuliah',
+    name:'StepByWeb',
+    full:'LMS Berbasis Game',
+    icon:'🖥️',color:'#0d9488',iconBg:'rgba(13,148,136,0.1)',
+    desc:'Learning Management System berbasis game untuk pembelajaran pembuatan website secara bertahap, dengan terminal latihan dan sistem streak.',
+    long:'LMS berbasis game untuk pembelajaran pembuatan website secara bertahap. Dilengkapi materi interaktif, terminal latihan, dan sistem streak untuk meningkatkan konsistensi belajar. Dikembangkan sebagai proyek tim mata kuliah.',
+    tags:['PHP','HTML','CSS','JavaScript','XAMPP'],
+    role:'Perancang konsep sistem dan pengembangan fitur',
+    type:'Proyek Tim',
+    typeColor:'#0d9488',typeBg:'#f0fdfa'
+  },
+  {
+    id:6,cat:'kuliah',
+    name:'SIRekap',
+    full:'Aplikasi Pencatat Keuangan Pribadi',
+    icon:'💰',color:'#b07010',iconBg:'rgba(232,160,32,0.1)',
+    desc:'Aplikasi pencatatan keuangan pribadi berbasis web untuk membantu pengguna memantau pemasukan dan pengeluaran.',
+    long:'Aplikasi pencatatan keuangan pribadi berbasis web untuk membantu pengguna memantau pemasukan dan pengeluaran. Mencakup perencanaan awal UI/UX dan pengembangan fitur sistem.',
+    tags:['PHP','MySQL','HTML','CSS','JavaScript'],
+    role:'UI/UX Planning & Feature Development',
+    type:'Proyek Tim',
+    typeColor:'#b07010',typeBg:'#fdf3e3'
+  },
+  {
+    id:7,cat:'kuliah',
+    name:'SEWA-MU',
+    full:'Sewa Mobil Untukmu',
+    icon:'🚗',color:'#dc6803',iconBg:'rgba(220,104,3,0.1)',
+    desc:'Sistem penyewaan mobil berbasis OOP untuk mengelola data kendaraan, penyewa, dan transaksi sewa.',
+    long:'Sistem penyewaan mobil berbasis Pemrograman Berorientasi Objek untuk mengelola data kendaraan, penyewa, dan transaksi sewa. Dikembangkan menggunakan Python dengan pendekatan OOP.',
+    tags:['Python','OOP','VS Code'],
+    role:'Perancang alur sistem & pengembangan fitur OOP',
+    type:'Proyek Tim',
+    typeColor:'#dc6803',typeBg:'#fff7ed'
+  },
+  {
+    id:8,cat:'kuliah',
+    name:'FitQuest',
+    full:'Petualangan Gaya Hidup Sehat',
+    icon:'🏃',color:'#16a34a',iconBg:'rgba(22,163,74,0.1)',
+    desc:'Game edukatif berbasis game-based learning untuk pembelajaran PJOK tingkat SMP dengan kuis evaluasi pembelajaran.',
+    long:'Game edukatif berbasis game-based learning untuk pembelajaran PJOK tingkat SMP. Mengajak pemain menjalani aktivitas harian sehat seperti olahraga, makan seimbang, dan istirahat, disertai kuis sebagai evaluasi pembelajaran.',
+    tags:["Ren'Py",'Game Edukasi'],
+    role:'Individual Project',
+    type:'Proyek Individu',
+    typeColor:'#16a34a',typeBg:'#f0fdf4'
+  },
+  {
+    id:9,cat:'kuliah',
+    name:'Timmy Project',
+    full:'Collection of Mini Web Apps',
+    icon:'🧩',color:'#db2777',iconBg:'rgba(219,39,119,0.1)',
+    desc:'Website kumpulan mini web application: Age Calculator, Weather App, Calculator, Stopwatch, dan Quiz.',
+    long:'Website kumpulan mini web application yang dikembangkan sebagai proyek UTS mata kuliah Pemrograman Internet. Meliputi fitur Age Calculator, Weather App, Calculator, Stopwatch, dan Quiz.',
+    tags:['HTML','CSS','JavaScript'],
+    role:'Individual Project (UTS)',
+    type:'Proyek Individu',
+    typeColor:'#db2777',typeBg:'#fdf2f8'
+  },
+  {
+    id:10,cat:'kuliah',
+    name:'Timmy Kitchen',
+    full:'List Masakan Timmy',
+    icon:'🍳',color:'#b07010',iconBg:'rgba(176,112,16,0.1)',
+    desc:'Website sederhana daftar resep masakan yang menampilkan informasi masakan, bahan, dan halaman detail per menu.',
+    long:'Website sederhana daftar resep masakan yang menampilkan informasi masakan, bahan, media pendukung, serta halaman detail untuk setiap menu. Dikembangkan sebagai proyek Pemrograman Internet.',
+    tags:['HTML','CSS','JavaScript'],
+    role:'Individual Project',
+    type:'Proyek Individu',
+    typeColor:'#b07010',typeBg:'#fdf3e3'
+  }
+];
+
+function renderCard(p){
+  return `<div class="proj-card" onclick="openModal(${p.id})" style="--accent-line:${p.color}">
+    <div class="proj-header">
+      <div class="proj-icon" style="background:${p.iconBg}">${p.icon}</div>
+      <span class="proj-type-badge" style="background:${p.typeBg};color:${p.typeColor}">${p.type}</span>
+    </div>
+    <div class="proj-name">${p.name}</div>
+    <div class="proj-full">${p.full}</div>
+    <div class="proj-desc">${p.desc}</div>
+    <div class="proj-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div class="proj-footer">
+      <span class="proj-role"><i class="ti ti-user" style="font-size:12px"></i>${p.role}</span>
+      <span class="proj-link" style="color:${p.color}">Detail <i class="ti ti-arrow-right" style="font-size:12px"></i></span>
+    </div>
+  </div>`;
+}
+
+document.getElementById('all-grid').innerHTML=projects.map(renderCard).join('');
+document.getElementById('magang-grid').innerHTML=projects.filter(p=>p.cat==='magang').map(renderCard).join('');
+document.getElementById('kuliah-grid').innerHTML=projects.filter(p=>p.cat==='kuliah').map(renderCard).join('');
+
+function showTab(t,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+t).classList.add('active');
+  btn.classList.add('active');
+}
+
+function openModal(id){
+  const p=projects.find(x=>x.id===id);
+  document.getElementById('modal-title').textContent=p.name+' — '+p.full;
+  document.getElementById('modal-body').innerHTML=`
+    <div class="modal-section"><div class="modal-label">Deskripsi</div><div class="modal-text">${p.long}</div></div>
+    <div class="modal-section"><div class="modal-label">Teknologi</div><div class="modal-tags">${p.tags.map(t=>`<span class="modal-tag">${t}</span>`).join('')}</div></div>
+    <div class="modal-section"><div class="modal-label">Peran</div><div class="modal-text">${p.role}</div></div>
+    <div class="modal-section"><div class="modal-label">Tipe Proyek</div><div class="modal-text" style="color:${p.typeColor};font-weight:600">${p.type}</div></div>
+    <span class="modal-link disabled"><i class="ti ti-lock"></i>Link internal / tidak dipublikasikan</span>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(e){if(e.target===document.getElementById('modal-overlay'))closeModalDirect()}
+function closeModalDirect(){document.getElementById('modal-overlay').classList.remove('open')}
+</script>
+</body>
+</html>
